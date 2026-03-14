@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Pro Mode - Cyber Pro</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      body {
+        background: #121212;
+        color: #e0e0e0;
+        font-family: "Segoe UI", Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 480px;
+        margin: 60px auto;
+        padding: 32px 24px;
+        background: #1a1a1a;
+        border-radius: 18px;
+        box-shadow: 0 8px 24px rgba(30, 136, 229, 0.08);
+      }
+      h1 {
+        color: #1e88e5;
+        margin-bottom: 18px;
+        font-size: 2em;
+      }
+      .pro-icon {
+        font-size: 2.2em;
+        margin-bottom: 10px;
+      }
+      .license-form {
+        margin: 24px 0;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      input[type="text"] {
+        padding: 12px;
+        border-radius: 10px;
+        border: none;
+        background: #232323;
+        color: #e0e0e0;
+        font-size: 1em;
+      }
+      .unlock-btn {
+        background: #1e88e5;
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        padding: 12px 0;
+        font-size: 1.1em;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .unlock-btn:hover {
+        background: #1565c0;
+      }
+      .message {
+        color: #ff5252;
+        margin-top: 10px;
+        min-height: 22px;
+      }
+      .message.success {
+        color: #4caf50;
+      }
+      .unlock-status {
+        background: #4caf50;
+        color: #fff;
+        padding: 12px;
+        border-radius: 10px;
+        text-align: center;
+        margin-bottom: 20px;
+        font-weight: 600;
+        display: none;
+      }
+      .unlock-status.show {
+        display: block;
+      }
+      .pro-content {
+        margin-top: 32px;
+      }
+      .pro-card {
+        background: #232323;
+        border-radius: 12px;
+        padding: 18px 16px;
+        margin-bottom: 18px;
+        box-shadow: 0 2px 8px rgba(30, 136, 229, 0.05);
+      }
+      .pro-title {
+        color: #1e88e5;
+        font-weight: 600;
+        font-size: 1.1em;
+      }
+      .pro-desc {
+        color: #b0b0b0;
+        margin: 8px 0 0 0;
+      }
+      .tool-files {
+        margin-top: 12px;
+      }
+      .file-link {
+        color: #1e88e5;
+        text-decoration: none;
+        margin-right: 10px;
+        font-size: 0.9em;
+      }
+      .file-link:hover {
+        text-decoration: underline;
+      }
+      .back-btn {
+        display: inline-block;
+        background: #666;
+        color: #fff;
+        text-decoration: none;
+        padding: 8px 16px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        font-weight: 500;
+      }
+      .back-btn:hover {
+        background: #555;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="pro-icon">🔐</div>
+      <h1>Cyber Pro Mode</h1>
+      {% if not unlocked %}
+      <form class="license-form" method="post" id="licenseForm">
+        <input
+          type="text"
+          name="licenseKey"
+          id="licenseKey"
+          placeholder="Enter License Key"
+          autocomplete="off"
+          required
+        />
+        <button class="unlock-btn" type="submit" id="unlockBtn">
+          Unlock Pro Mode
+        </button>
+        {% if message %}
+        <div class="message">⚠️ {{ message }}</div>
+        {% else %}
+        <div class="message">
+          Enter your license key to unlock premium tools
+        </div>
+        {% endif %}
+      </form>
+      {% endif %} {% if unlocked %}
+      <div class="unlock-status show">✓ Pro Mode Unlocked Successfully</div>
+      <div class="pro-content">
+        <a href="/" class="back-btn">← Back to Home</a>
+        {% if tools %} {% for tool in tools %}
+        <div class="pro-card">
+          <div class="pro-title">{{ tool.name }}</div>
+          <div class="pro-desc">{{ tool.description }}</div>
+          {% if tool.images %}
+          <div class="tool-files">
+            <strong>Images:</strong><br />
+            {% for img in tool.images %}
+            <img
+              src="{{ url_for('uploaded_file', filename=img) }}"
+              alt="{{ img }}"
+              style="max-width: 100px; margin: 5px; border-radius: 8px"
+            />
+            {% endfor %}
+          </div>
+          {% endif %} {% if tool.files %}
+          <div class="tool-files">
+            <strong>Files:</strong>
+            {% for file in tool.files %}
+            <a
+              href="{{ url_for('uploaded_file', filename=file) }}"
+              class="file-link"
+              target="_blank"
+              >{{ file }}</a
+            >
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+        {% endfor %} {% else %}
+        <div class="pro-card">
+          <div class="pro-desc">
+            No tools available in Pro Mode yet. Check back later!
+          </div>
+        </div>
+        {% endif %}
+      </div>
+      {% endif %}
+    </div>
+    <footer
+      style="
+        text-align: center;
+        margin-top: 40px;
+        color: #888;
+        font-size: 0.9em;
+      "
+    >
+      © Malik Huzaifa. All rights reserved.
+    </footer>
+  </body>
+</html>

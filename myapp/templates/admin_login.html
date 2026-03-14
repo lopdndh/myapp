@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Admin Login - Cyber Pro</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        --bg-dark: #121212;
+        --accent-blue: #1e88e5;
+        --card-bg: #1a1a1a;
+        --text-light: #e0e0e0;
+        --border-radius: 18px;
+        --shadow: 0 8px 24px rgba(30, 136, 229, 0.08);
+      }
+      body {
+        background: var(--bg-dark);
+        color: var(--text-light);
+        font-family: "Segoe UI", Arial, sans-serif;
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .container {
+        max-width: 400px;
+        width: 100%;
+        padding: 32px 24px;
+        background: var(--card-bg);
+        border-radius: var(--border-radius);
+        box-shadow: var(--shadow);
+      }
+      .header {
+        text-align: center;
+        margin-bottom: 24px;
+      }
+      .logo {
+        width: 50px;
+        height: 50px;
+        background: var(--accent-blue);
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8em;
+        color: #fff;
+        font-weight: bold;
+        margin-bottom: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+        font-weight: 700;
+        margin: 0;
+        color: var(--accent-blue);
+      }
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      input[type="password"] {
+        padding: 12px;
+        border-radius: 10px;
+        border: none;
+        background: #232323;
+        color: var(--text-light);
+        font-size: 1em;
+      }
+      .btn {
+        background: var(--accent-blue);
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        padding: 12px 0;
+        font-size: 1.1em;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .btn:hover:not(:disabled) {
+        background: #1565c0;
+      }
+      .btn:disabled {
+        background: #666;
+        cursor: not-allowed;
+      }
+      .flash {
+        color: #ff5252;
+        text-align: center;
+      }
+      .flash.success {
+        color: #4caf50;
+      }
+      .timer {
+        background: #ff5252;
+        color: #fff;
+        padding: 12px;
+        border-radius: 10px;
+        text-align: center;
+        display: none;
+        margin-bottom: 16px;
+        font-weight: 600;
+      }
+      .timer.show {
+        display: block;
+      }
+      input[type="text"],
+      input[type="password"] {
+        padding: 12px;
+        border-radius: 10px;
+        border: none;
+        background: #232323;
+        color: var(--text-light);
+        font-size: 1em;
+        margin-bottom: 4px;
+      }
+      .input-label {
+        font-size: 0.85em;
+        color: #999;
+        margin-bottom: 6px;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div class="logo">🔐</div>
+        <h1>Admin Login</h1>
+      </div>
+      {% with messages = get_flashed_messages() %} {% if messages %}
+      <div class="flash">{{ messages[0] }}</div>
+      {% endif %} {% endwith %}
+      <div id="timer" class="timer"></div>
+      <form
+        method="post"
+        id="loginForm"
+        {%
+        if
+        locked
+        %}style="display:none"
+        {%
+        endif
+        %}
+      >
+        <label for="license_key" class="input-label">License Key:</label>
+        <input
+          type="text"
+          name="license_key"
+          id="license_key"
+          placeholder="Enter Admin License Key"
+          required
+          {%
+          if
+          locked
+          %}disabled{%
+          endif
+          %}
+        />
+
+        <label for="password" class="input-label">Admin Password:</label>
+        <input
+          type="password"
+          name="password"
+          id="password"
+          placeholder="Enter Admin Password"
+          required
+          {%
+          if
+          locked
+          %}disabled{%
+          endif
+          %}
+        />
+
+        <button
+          class="btn"
+          id="loginBtn"
+          type="submit"
+          {%
+          if
+          locked
+          %}disabled{%
+          endif
+          %}
+        >
+          Login
+        </button>
+      </form>
+      <script>
+        function startTimer(seconds) {
+          const timerDiv = document.getElementById("timer");
+          const loginForm = document.getElementById("loginForm");
+          const loginBtn = document.getElementById("loginBtn");
+          let remaining = seconds;
+
+          timerDiv.textContent = `Too many attempts. Wait ${remaining}s...`;
+          timerDiv.classList.add("show");
+          loginForm.style.display = "none";
+          loginBtn.disabled = true;
+
+          const interval = setInterval(() => {
+            remaining--;
+            timerDiv.textContent = `Too many attempts. Wait ${remaining}s...`;
+
+            if (remaining <= 0) {
+              clearInterval(interval);
+              timerDiv.classList.remove("show");
+              loginForm.style.display = "flex";
+              loginBtn.disabled = false;
+              document.getElementById("license_key").value = "";
+              document.getElementById("password").value = "";
+            }
+          }, 1000);
+        }
+
+        // Check for URL parameter indicating lockout (optional, for better UX)
+        window.addEventListener("load", function () {
+          const params = new URLSearchParams(window.location.search);
+          const remaining = params.get("remaining_time");
+          if (remaining) {
+            startTimer(parseInt(remaining));
+          }
+          // check data attribute for server-provided remaining time
+          const info = document.getElementById("lockoutInfo");
+          if (info) {
+            const val = info.dataset.remaining;
+            if (val) startTimer(parseInt(val));
+          }
+        });
+      </script>
+      <!-- server-side lockout info placed in a data attribute to avoid JS parsing issues -->
+      {% if locked and remaining_time %}
+      <div
+        id="lockoutInfo"
+        data-remaining="{{ remaining_time }}"
+        style="display: none"
+      ></div>
+      {% endif %}
+    </div>
+    <footer
+      style="
+        text-align: center;
+        margin-top: 40px;
+        color: #888;
+        font-size: 0.9em;
+      "
+    >
+      © Malik Huzaifa. All rights reserved.
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Admin Dashboard - Cyber Pro</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        --bg-dark: #121212;
+        --accent-blue: #1e88e5;
+        --card-bg: #1a1a1a;
+        --text-light: #e0e0e0;
+        --border-radius: 18px;
+        --shadow: 0 8px 24px rgba(30, 136, 229, 0.08);
+      }
+      body {
+        background: var(--bg-dark);
+        color: var(--text-light);
+        font-family: "Segoe UI", Arial, sans-serif;
+        margin: 0;
+        padding: 20px;
+      }
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+      }
+      h1 {
+        color: var(--accent-blue);
+        margin: 0;
+      }
+      .btn {
+        background: var(--accent-blue);
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        padding: 10px 20px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        transition: background 0.2s;
+      }
+      .btn:hover {
+        background: #1565c0;
+      }
+      .btn-danger {
+        background: #d32f2f;
+      }
+      .btn-danger:hover {
+        background: #b71c1c;
+      }
+      .tool-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px;
+      }
+      .tool-card {
+        background: var(--card-bg);
+        border-radius: var(--border-radius);
+        padding: 20px;
+        box-shadow: var(--shadow);
+      }
+      .tool-title {
+        font-size: 1.2em;
+        font-weight: 600;
+        color: #fff;
+        margin-bottom: 8px;
+      }
+      .tool-meta {
+        color: #b0b0b0;
+        font-size: 0.9em;
+        margin-bottom: 12px;
+      }
+      .tool-desc {
+        color: var(--text-light);
+        margin-bottom: 12px;
+      }
+      .tool-files {
+        margin-top: 12px;
+      }
+      .file-link {
+        color: var(--accent-blue);
+        text-decoration: none;
+        margin-right: 10px;
+      }
+      .file-link:hover {
+        text-decoration: underline;
+      }
+      .actions {
+        margin-top: 12px;
+      }
+      .flash {
+        background: #4caf50;
+        color: #fff;
+        padding: 10px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        text-align: center;
+      }
+      .flash.error {
+        background: #d32f2f;
+      }
+      /* Modal Styles */
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.8);
+        padding-top: 50px;
+      }
+      .modal.show {
+        display: block;
+      }
+      .modal-content {
+        background: var(--card-bg);
+        margin: 5% auto;
+        padding: 30px;
+        border-radius: var(--border-radius);
+        width: 90%;
+        max-width: 400px;
+        box-shadow: var(--shadow);
+        animation: slideIn 0.3s ease;
+      }
+      @keyframes slideIn {
+        from {
+          transform: translateY(-50px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+      .close-modal {
+        color: #aaa;
+        float: right;
+        font-size: 28px;
+        font-weight: bold;
+        cursor: pointer;
+        line-height: 20px;
+      }
+      .close-modal:hover {
+        color: #fff;
+      }
+      .modal-header {
+        margin-bottom: 20px;
+        color: var(--accent-blue);
+        font-size: 1.5em;
+        font-weight: 600;
+      }
+      .form-group {
+        margin-bottom: 16px;
+      }
+      .form-group label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 0.9em;
+        color: #999;
+      }
+      .form-group input {
+        width: 100%;
+        padding: 10px;
+        border: none;
+        border-radius: 8px;
+        background: #232323;
+        color: var(--text-light);
+        font-size: 1em;
+        box-sizing: border-box;
+      }
+      .form-group input:focus {
+        outline: none;
+        background: #2a2a2a;
+      }
+      .modal-buttons {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+      }
+      .modal-buttons .btn {
+        flex: 1;
+        padding: 10px;
+        text-align: center;
+      }
+      .btn-secondary {
+        background: #555;
+      }
+      .btn-secondary:hover {
+        background: #444;
+      }
+      .btn-warning {
+        background: #ff9800;
+      }
+      .btn-warning:hover {
+        background: #f57700;
+      }
+      .header-actions {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>Admin Dashboard</h1>
+        <div class="header-actions">
+          <a href="{{ url_for('add_tool') }}" class="btn">Add New Tool</a>
+          <button
+            class="btn btn-warning"
+            id="changePassBtn"
+            onclick="openChangePasswordModal()"
+          >
+            Change Password
+          </button>
+          <a href="{{ url_for('admin_logout') }}" class="btn btn-danger"
+            >Logout</a
+          >
+        </div>
+      </div>
+      {% with messages = get_flashed_messages() %} {% if messages %}
+      <div class="flash">{{ messages[0] }}</div>
+      {% endif %} {% endwith %}
+      <div class="tool-grid">
+        {% for tool in tools %}
+        <div class="tool-card">
+          <div class="tool-title">{{ tool.name }}</div>
+          <div class="tool-meta">
+            {{ tool.level | title }} | {{ tool.difficulty }}
+          </div>
+          <div class="tool-desc">{{ tool.description }}</div>
+          {% if tool.images %}
+          <div class="tool-files">
+            <strong>Images:</strong>
+            {% for img in tool.images %}
+            <a
+              href="{{ url_for('uploaded_file', filename=img) }}"
+              class="file-link"
+              target="_blank"
+              >{{ img }}</a
+            >
+            {% endfor %}
+          </div>
+          {% endif %} {% if tool.files %}
+          <div class="tool-files">
+            <strong>Files:</strong>
+            {% for file in tool.files %}
+            <a
+              href="{{ url_for('uploaded_file', filename=file) }}"
+              class="file-link"
+              target="_blank"
+              >{{ file }}</a
+            >
+            {% endfor %}
+          </div>
+          {% endif %}
+          <div class="actions">
+            <a
+              href="{{ url_for('delete_tool', tool_id=tool.id) }}"
+              class="btn btn-danger"
+              onclick="return confirm('Delete this tool?');"
+              >Delete</a
+            >
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div id="changePasswordModal" class="modal">
+      <div class="modal-content">
+        <span class="close-modal" onclick="closeChangePasswordModal()"
+          >&times;</span
+        >
+        <div class="modal-header">Change Admin Password</div>
+        <form
+          method="post"
+          action="{{ url_for('change_password') }}"
+          onsubmit="return validatePasswordForm();"
+        >
+          <div class="form-group">
+            <label for="old_password">Current Password:</label>
+            <input
+              type="password"
+              id="old_password"
+              name="old_password"
+              required
+              autocomplete="current-password"
+            />
+          </div>
+          <div class="form-group">
+            <label for="new_password">New Password:</label>
+            <input
+              type="password"
+              id="new_password"
+              name="new_password"
+              required
+              autocomplete="new-password"
+              minlength="6"
+            />
+          </div>
+          <div class="form-group">
+            <label for="confirm_password">Confirm New Password:</label>
+            <input
+              type="password"
+              id="confirm_password"
+              name="confirm_password"
+              required
+              autocomplete="new-password"
+              minlength="6"
+            />
+          </div>
+          <div class="modal-buttons">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              onclick="closeChangePasswordModal()"
+            >
+              Cancel
+            </button>
+            <button type="submit" class="btn btn-warning">
+              Change Password
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      function openChangePasswordModal() {
+        document.getElementById("changePasswordModal").classList.add("show");
+      }
+
+      function closeChangePasswordModal() {
+        document.getElementById("changePasswordModal").classList.remove("show");
+        document.getElementById("changePasswordForm").reset();
+      }
+
+      function validatePasswordForm() {
+        const newPass = document.getElementById("new_password").value;
+        const confirmPass = document.getElementById("confirm_password").value;
+
+        if (newPass !== confirmPass) {
+          alert("New passwords do not match!");
+          return false;
+        }
+
+        if (newPass.length < 6) {
+          alert("Password must be at least 6 characters long!");
+          return false;
+        }
+
+        return true;
+      }
+
+      // Close modal when clicking outside of it
+      window.onclick = function (event) {
+        const modal = document.getElementById("changePasswordModal");
+        if (event.target === modal) {
+          closeChangePasswordModal();
+        }
+      };
+    </script>
+    <footer
+      style="
+        text-align: center;
+        margin-top: 40px;
+        color: #888;
+        font-size: 0.9em;
+      "
+    >
+      © Malik Huzaifa. All rights reserved.
+    </footer>
+  </body>
+</html>

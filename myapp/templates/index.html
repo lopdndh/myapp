@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Cyber Pro - Cybersecurity Education</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        --bg-dark: #121212;
+        --accent-blue: #1e88e5;
+        --card-bg: #1a1a1a;
+        --text-light: #e0e0e0;
+        --border-radius: 18px;
+        --shadow: 0 8px 24px rgba(30, 136, 229, 0.08);
+      }
+      body {
+        background: var(--bg-dark);
+        color: var(--text-light);
+        font-family: "Segoe UI", Arial, sans-serif;
+        margin: 0;
+        min-height: 100vh;
+      }
+      .container {
+        max-width: 480px;
+        margin: 60px auto;
+        padding: 32px 24px;
+        background: var(--card-bg);
+        border-radius: var(--border-radius);
+        box-shadow: var(--shadow);
+      }
+      .header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+      .logo {
+        width: 40px;
+        height: 40px;
+        background: var(--accent-blue);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.6em;
+        color: #fff;
+        font-weight: bold;
+      }
+      h1 {
+        font-size: 2em;
+        font-weight: 700;
+        margin: 0;
+        color: var(--accent-blue);
+      }
+      .disclaimer {
+        background: #232323;
+        color: #b0b0b0;
+        border-radius: var(--border-radius);
+        padding: 14px 18px;
+        font-size: 1em;
+        margin-bottom: 32px;
+        text-align: center;
+        box-shadow: 0 2px 8px rgba(30, 136, 229, 0.05);
+      }
+      .button-group {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+      }
+      .admin-link {
+        margin-top: 24px;
+        text-align: center;
+      }
+      .admin-link a {
+        color: var(--accent-blue);
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.2s;
+      }
+      .admin-link a:hover {
+        color: #1565c0;
+      }
+
+      .cyber-btn {
+        background: var(--accent-blue);
+        color: #fff;
+        font-size: 1.15em;
+        font-weight: 600;
+        border: none;
+        border-radius: var(--border-radius);
+        padding: 18px 0;
+        box-shadow: 0 4px 16px rgba(30, 136, 229, 0.12);
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          transform 0.2s;
+        letter-spacing: 0.5px;
+        outline: none;
+      }
+      .cyber-btn:hover,
+      .cyber-btn:focus {
+        background: #1565c0;
+        transform: translateY(-2px) scale(1.03);
+      }
+      .pro-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      @media (max-width: 600px) {
+        .container {
+          margin: 24px auto;
+          padding: 18px 8px;
+        }
+        h1 {
+          font-size: 1.3em;
+        }
+      }
+    </style>
+    <script>
+      function navigate(route) {
+        // Only allow trusted routes
+        const allowedRoutes = [
+          "/offensive",
+          "/defensive",
+          "/pro",
+          "/admin/login",
+        ];
+        if (allowedRoutes.includes(route)) {
+          window.location.href = route;
+        } else {
+          alert("Invalid navigation route.");
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div class="logo">CP</div>
+        <h1>Cyber Pro</h1>
+      </div>
+      <div class="disclaimer">
+        <strong>Disclaimer:</strong> For educational purposes only.<br />
+        Practice only in authorized labs.
+      </div>
+      <div class="button-group">
+        <button class="cyber-btn" onclick="navigate('/offensive')">
+          Offensive Security
+        </button>
+        <button class="cyber-btn" onclick="navigate('/defensive')">
+          Defensive Security
+        </button>
+        <button class="cyber-btn pro-btn" onclick="navigate('/pro')">
+          <span>🔐</span> <span>Pro Mode</span>
+        </button>
+      </div>
+      <div class="admin-link">
+        <button><a href="/admin/login">Admin Login</a></button>
+      </div>
+    </div>
+    <footer
+      style="
+        text-align: center;
+        margin-top: 40px;
+        color: #888;
+        font-size: 0.9em;
+      "
+    >
+      © Malik Huzaifa. All rights reserved.
+    </footer>
+  </body>
+</html>

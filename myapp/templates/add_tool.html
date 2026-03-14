@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Add Tool - Cyber Pro</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        --bg-dark: #121212;
+        --accent-blue: #1e88e5;
+        --card-bg: #1a1a1a;
+        --text-light: #e0e0e0;
+        --border-radius: 18px;
+        --shadow: 0 8px 24px rgba(30, 136, 229, 0.08);
+      }
+      body {
+        background: var(--bg-dark);
+        color: var(--text-light);
+        font-family: "Segoe UI", Arial, sans-serif;
+        margin: 0;
+        padding: 20px;
+      }
+      .container {
+        max-width: 600px;
+        margin: 0 auto;
+        background: var(--card-bg);
+        border-radius: var(--border-radius);
+        padding: 32px;
+        box-shadow: var(--shadow);
+      }
+      h1 {
+        color: var(--accent-blue);
+        margin-bottom: 24px;
+        text-align: center;
+      }
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      label {
+        font-weight: 600;
+        margin-bottom: 6px;
+        display: block;
+      }
+      input[type="text"],
+      textarea,
+      select {
+        padding: 12px;
+        border-radius: 10px;
+        border: none;
+        background: #232323;
+        color: var(--text-light);
+        font-size: 1em;
+        width: 100%;
+        box-sizing: border-box;
+      }
+      textarea {
+        resize: vertical;
+        min-height: 80px;
+      }
+      .file-input {
+        background: #232323;
+        border-radius: 10px;
+        padding: 12px;
+        color: var(--text-light);
+      }
+      .btn-group {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+      }
+      .btn {
+        background: var(--accent-blue);
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        padding: 12px 24px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        transition: background 0.2s;
+      }
+      .btn:hover {
+        background: #1565c0;
+      }
+      .btn-secondary {
+        background: #666;
+      }
+      .btn-secondary:hover {
+        background: #555;
+      }
+      .flash {
+        color: #4caf50;
+        text-align: center;
+        margin-bottom: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Add New Tool</h1>
+      {% with messages = get_flashed_messages() %} {% if messages %}
+      <div class="flash">{{ messages[0] }}</div>
+      {% endif %} {% endwith %}
+      <form method="post" enctype="multipart/form-data">
+        <div>
+          <label for="name">Tool Name</label>
+          <input type="text" id="name" name="name" required />
+        </div>
+        <div>
+          <label for="description">Description</label>
+          <textarea id="description" name="description" required></textarea>
+        </div>
+        <div>
+          <label for="level">Level</label>
+          <select id="level" name="level" required>
+            <option value="offensive">Offensive</option>
+            <option value="defensive">Defensive</option>
+            <option value="pro">Pro</option>
+          </select>
+        </div>
+        <div>
+          <label for="difficulty">Difficulty</label>
+          <select id="difficulty" name="difficulty" required>
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+          </select>
+        </div>
+        <div>
+          <label for="files">Upload Files (optional)</label>
+          <input
+            type="file"
+            id="files"
+            name="files"
+            multiple
+            class="file-input"
+          />
+        </div>
+        <div>
+          <label for="images">Upload Images (optional)</label>
+          <input
+            type="file"
+            id="images"
+            name="images"
+            multiple
+            accept="image/*"
+            class="file-input"
+          />
+        </div>
+        <div class="btn-group">
+          <button type="submit" class="btn">Add Tool</button>
+          <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary"
+            >Cancel</a
+          >
+        </div>
+      </form>
+    </div>
+    <footer
+      style="
+        text-align: center;
+        margin-top: 40px;
+        color: #888;
+        font-size: 0.9em;
+      "
+    >
+      © Malik Huzaifa. All rights reserved.
+    </footer>
+  </body>
+</html>
